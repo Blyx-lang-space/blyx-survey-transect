@@ -1,0 +1,6 @@
+set_first_station
+log_station
+flag_skipped_station
+log_station
+log_revisit
+seal_survey

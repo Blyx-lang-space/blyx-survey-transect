@@ -1,0 +1,39 @@
+use std::cli;
+use vendor::survey_transect::survey_transect;
+
+fn main() {
+    let mut state = survey_transect_start();
+    state = survey_transect_step(state, "start", 1.0);
+    println!(survey_transect_command(state));
+    state = survey_transect_step(state, "visit", 1.0);
+    println!(survey_transect_command(state));
+    state = survey_transect_step(state, "visit", 3.0);
+    println!(survey_transect_command(state));
+    state = survey_transect_step(state, "visit", 2.0);
+    println!(survey_transect_command(state));
+    state = survey_transect_step(state, "visit", 1.0);
+    println!(survey_transect_command(state));
+    state = survey_transect_step(state, "finish", 3.0);
+    println!(survey_transect_command(state));
+    println!(len(survey_transect_step([], "bad", 0.0)));
+    println!(survey_transect_command(survey_transect_step(survey_transect_start(), "unrecognized", 0.0)));
+    println!(len(survey_transect_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "start");
+    events = args_push(events, "visit");
+    events = args_push(events, "visit");
+    events = args_push(events, "visit");
+    events = args_push(events, "visit");
+    events = args_push(events, "finish");
+    println!(survey_transect_command(survey_transect_replay(events, [1, 1, 3, 2, 1, 3])));
+    let branch_0 = survey_transect_step([0, 0, 0], "start", 0.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && survey_transect_command(branch_0) == "set_first_station");
+    let branch_1 = survey_transect_step([1, 0, 0], "visit", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && survey_transect_command(branch_1) == "log_station");
+    let branch_2 = survey_transect_step([1, 1, 0], "visit", 0.0);
+    println!(at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && survey_transect_command(branch_2) == "log_revisit");
+    let branch_3 = survey_transect_step([1, 0, 0], "visit", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && survey_transect_command(branch_3) == "flag_skipped_station");
+    let branch_4 = survey_transect_step([1, 0, 0], "finish", 0.0);
+    println!(at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && survey_transect_command(branch_4) == "seal_survey");
+}

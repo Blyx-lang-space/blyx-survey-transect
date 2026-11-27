@@ -1,0 +1,27 @@
+{
+  "survey_transect_start": {
+    "prefix": "survey_transect_start",
+    "body": "survey_transect_start()",
+    "description": "Survey Transect \u00b7 Visit field waypoints in order and distinguish revisits from the next required station."
+  },
+  "survey_transect_step": {
+    "prefix": "survey_transect_step",
+    "body": "survey_transect_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Survey Transect \u00b7 Visit field waypoints in order and distinguish revisits from the next required station."
+  },
+  "survey_transect_command": {
+    "prefix": "survey_transect_command",
+    "body": "survey_transect_command(${1:snapshot})",
+    "description": "Survey Transect \u00b7 Visit field waypoints in order and distinguish revisits from the next required station."
+  },
+  "survey_transect_replay": {
+    "prefix": "survey_transect_replay",
+    "body": "survey_transect_replay(${1:events}, ${2:values})",
+    "description": "Survey Transect \u00b7 Visit field waypoints in order and distinguish revisits from the next required station."
+  },
+  "Import survey_transect": {
+    "prefix": "use_survey_transect",
+    "body": "use vendor::survey_transect::survey_transect;",
+    "description": "Import the installed Survey Transect module"
+  }
+}

@@ -1,0 +1,61 @@
+// Visit field waypoints in order and distinguish revisits from the next required station.
+use std::cli;
+
+pub fn survey_transect_start() -> vector { [0, 0, 0] }
+
+pub fn survey_transect_step(snapshot: vector, event: str, value: f64) -> vector {
+    if len(snapshot) != 3 { return []; }
+    let phase = at(snapshot, 0);
+    let saved = at(snapshot, 1);
+    let previous = at(snapshot, 2);
+    if !(phase >= 0.0 && phase < 3.0 && phase % 1.0 == 0.0 && previous >= 0.0 && previous < 6.0 && previous % 1.0 == 0.0 && saved >= 0.0 && saved <= 9007199254740991.0 && saved % 1.0 == 0.0) { return []; }
+    if !(value >= 0.0 && value <= 1000000000.0 && value % 1.0 == 0.0) { return [phase, saved, 0]; }
+    // idle
+    if phase == 0.0 {
+        if event == "start" {
+            return [1, value, 1]; // set_first_station
+        }
+    }
+    // route
+    if phase == 1.0 {
+        if event == "visit" && value==saved {
+            if saved > 9007199254740991.0 - 1.0 { return [phase, saved, 0]; }
+            return [1, saved+1.0, 2]; // log_station
+        }
+        if event == "visit" && value<saved {
+            return [1, saved, 3]; // log_revisit
+        }
+        if event == "visit" && value>saved {
+            return [1, saved, 4]; // flag_skipped_station
+        }
+        if event == "finish" && value==saved {
+            return [2, saved, 5]; // seal_survey
+        }
+    }
+    [phase, saved, 0]
+}
+
+pub fn survey_transect_command(snapshot: vector) -> str {
+    if len(snapshot) != 3 { return "invalid"; }
+    let action = at(snapshot, 2);
+    if action == 0.0 { return "reject"; }
+    if action == 1.0 { return "set_first_station"; }
+    if action == 2.0 { return "log_station"; }
+    if action == 3.0 { return "log_revisit"; }
+    if action == 4.0 { return "flag_skipped_station"; }
+    if action == 5.0 { return "seal_survey"; }
+    "invalid"
+}
+
+// Stop at the first rejected event. No host effects run during replay.
+pub fn survey_transect_replay(events: arglist, values: vector) -> vector {
+    if args_len(events) != len(values) { return []; }
+    let mut state = survey_transect_start();
+    let mut i = 0;
+    while i < len(values) {
+        state = survey_transect_step(state, args_at(events, i), at(values, i));
+        if at(state, 2) == 0.0 { return []; }
+        i += 1;
+    }
+    state
+}

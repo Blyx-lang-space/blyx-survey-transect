@@ -1,0 +1,28 @@
+{
+  "name": "blyx-survey-transect",
+  "displayName": "Survey Transect for Blyx",
+  "publisher": "RahulChaube",
+  "version": "0.1.1",
+  "description": "Visit field waypoints in order and distinguish revisits from the next required station.",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "icon": "icon.png",
+  "homepage": "https://nest.blyx-lang.space/packages/survey_transect.html",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rahulchaube1/blyx-survey-transect.git"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "blyx",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}
