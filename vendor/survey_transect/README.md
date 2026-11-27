@@ -2,7 +2,9 @@
 
 Visit field waypoints in order and distinguish revisits from the next required station.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: Saddle-billed stork.
 
 ## Drive the workflow
 
@@ -31,10 +33,10 @@ blyxc native-run main.blyx -- start 1 visit 1 visit 3 visit 2 visit 1 finish 3
 ## Try the published project
 
 ```sh
-nest demo survey_transect@0.1.1
+nest demo survey_transect@0.1.2
 blyxc native-run survey_transect-demo/main.blyx
 ```
 
-Install with `nest add survey_transect@0.1.1` and import `vendor::survey_transect::survey_transect`.
+Install with `nest add survey_transect@0.1.2` and import `vendor::survey_transect::survey_transect`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
