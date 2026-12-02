@@ -1,0 +1,61 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use survey_transect;
+
+pub fn survey_transect_verify_install() -> i64 {
+    let mut state = survey_transect_start();
+    state = survey_transect_step(state, "start", 1.0);
+    if (survey_transect_command(state)) != "set_first_station" { return 1; }
+    state = survey_transect_step(state, "visit", 1.0);
+    if (survey_transect_command(state)) != "log_station" { return 2; }
+    state = survey_transect_step(state, "visit", 3.0);
+    if (survey_transect_command(state)) != "flag_skipped_station" { return 3; }
+    state = survey_transect_step(state, "visit", 2.0);
+    if (survey_transect_command(state)) != "log_station" { return 4; }
+    state = survey_transect_step(state, "visit", 1.0);
+    if (survey_transect_command(state)) != "log_revisit" { return 5; }
+    state = survey_transect_step(state, "finish", 3.0);
+    if (survey_transect_command(state)) != "seal_survey" { return 6; }
+    if (len(survey_transect_step([], "bad", 0.0))) != 0 { return 7; }
+    if (survey_transect_command(survey_transect_step(survey_transect_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(survey_transect_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "start");
+    events = args_push(events, "visit");
+    events = args_push(events, "visit");
+    events = args_push(events, "visit");
+    events = args_push(events, "visit");
+    events = args_push(events, "finish");
+    if (survey_transect_command(survey_transect_replay(events, [1, 1, 3, 2, 1, 3]))) != "seal_survey" { return 10; }
+    let branch_0 = survey_transect_step([0, 0, 0], "start", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && survey_transect_command(branch_0) == "set_first_station") != true { return 11; }
+    let branch_1 = survey_transect_step([1, 0, 0], "visit", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && survey_transect_command(branch_1) == "log_station") != true { return 12; }
+    let branch_2 = survey_transect_step([1, 1, 0], "visit", 0.0);
+    if (at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && survey_transect_command(branch_2) == "log_revisit") != true { return 13; }
+    let branch_3 = survey_transect_step([1, 0, 0], "visit", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && survey_transect_command(branch_3) == "flag_skipped_station") != true { return 14; }
+    let branch_4 = survey_transect_step([1, 0, 0], "finish", 0.0);
+    if (at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && survey_transect_command(branch_4) == "seal_survey") != true { return 15; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn survey_transect_check_name(code: i64) -> str {
+    if code == 1 { return "start 1.0: set_first_station"; }
+    if code == 2 { return "visit 1.0: log_station"; }
+    if code == 3 { return "visit 3.0: flag_skipped_station"; }
+    if code == 4 { return "visit 2.0: log_station"; }
+    if code == 5 { return "visit 1.0: log_revisit"; }
+    if code == 6 { return "finish 3.0: seal_survey"; }
+    if code == 7 { return "len(survey_transect_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "survey_transect_command(survey_transect_step(survey_transect_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(survey_transect_replay(args_new(), [1]))"; }
+    if code == 10 { return "survey_transect_command(survey_transect_replay(events, [1, 1, 3, 2, 1, 3]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && survey_transect_command(branch_0) == \"set_first_station\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && survey_transect_command(branch_1) == \"log_station\""; }
+    if code == 13 { return "at(branch_2, 0) == 1.0 && at(branch_2, 1) == 1.0 && survey_transect_command(branch_2) == \"log_revisit\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && survey_transect_command(branch_3) == \"flag_skipped_station\""; }
+    if code == 15 { return "at(branch_4, 0) == 2.0 && at(branch_4, 1) == 0.0 && survey_transect_command(branch_4) == \"seal_survey\""; }
+    ""
+}
