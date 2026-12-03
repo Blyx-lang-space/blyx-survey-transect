@@ -1,0 +1,13 @@
+use std::cli;
+use survey_transect;
+use batch;
+
+fn main() {
+    let first = survey_transect_replay_chunk(survey_transect_start(), args_push(args_push(args_new(), "start"), "unrecognized"), [1.0, 0]);
+    let checkpoint = survey_transect_resume(first);
+    let tail = survey_transect_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_push(args_new(), "visit"), "visit"), "visit"), "visit"), "finish"), [1.0, 3.0, 2.0, 1.0, 3.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(survey_transect_command(checkpoint));
+    println!(survey_transect_command(survey_transect_resume(tail)));
+}
